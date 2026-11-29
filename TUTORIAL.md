@@ -83,6 +83,7 @@ With this, we can begin to digest the syntax we started with, as each piece corr
 - `"true" | "false"` gets converted into `literal("true").or(literal("false"))`, which will parse one of those literals
   - The output type of a literal parser, like `"true"`, is `()`
   - This means that `"true" | "false"` is also `()`
+  - You can also preface a string literal with `#[case_insensitive]` to make it ignore upper/lowercase
 - The `<>` wrapping `"true" | "false"` corresponds to `.span()`, which captures the portion of the input as a `&str`
   - This is necessary because it allows us to distinguish which literal was parsed, while if we didn't wrap the pattern in `<>` we would only get `()`, which gives us no information
 - `value=` creates a binding (variable) assigned to the parsed value for `<"true" | "false">`

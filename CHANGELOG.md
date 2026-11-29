@@ -1,3 +1,6 @@
+## 0.9.7
+- Added support for case-insensitive literals
+
 ## 0.9.6
 - Remove unused refactor source tree
 

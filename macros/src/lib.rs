@@ -672,6 +672,7 @@ fn optional<T: Parse>(input: ParseStream) -> Option<T> {
 ///
 /// ## Summary of pattern syntax
 /// - `"literal"` - Parses a string literal, and evaluates to `()` (since string literals are assumed to be structural and not desired in output).
+///   - `#[case_insensitive] "literal"` - Parses a string literal, but ignores upper/lowercase
 /// - `'c'` - Parses a character literal, and evaluates to `()`
 /// - `'a'-'z'` - Parses characters within a range, equivalent to `'a'..='z'` in regular Rust. Evaluates to [char].
 /// - `^'a'-'z'` - Similar to the above, but parses a character not contained in the range.
