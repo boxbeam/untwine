@@ -226,4 +226,17 @@ mod tests {
     fn test_external_parser() {
         assert_eq!(parse(external, "aaa").unwrap(), "aaa");
     }
+
+    parser! {
+        pub insensitive = #[case_insensitive] "false";
+    }
+
+    #[test]
+    fn test_case_insensitive() {
+        assert!(parse(insensitive, "FALSE").is_ok());
+        assert!(parse(insensitive, "False").is_ok());
+        assert!(parse(insensitive, "false").is_ok());
+        assert!(parse(insensitive, "false").is_ok());
+        assert!(parse(insensitive, "true").is_err());
+    }
 }

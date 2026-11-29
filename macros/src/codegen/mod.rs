@@ -183,7 +183,9 @@ fn generate_pattern_parser(
         None => fragment_parser,
     };
 
-    if is_unit(&fragment_type(&pattern.fragment, &state.parser_types)?) {
+    if is_unit(&fragment_type(&pattern.fragment, &state.parser_types)?)
+        && !matches!(&pattern.fragment, PatternFragment::Literal(_))
+    {
         pattern_parser = quote! {#pattern_parser.ignore()}
     }
     Ok(pattern_parser)
