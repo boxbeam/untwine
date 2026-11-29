@@ -1,4 +1,4 @@
-use crate::{literal, parser, Parser, ParserError, Recoverable, Span};
+use crate::{literal, parser, parsers::Literal, Parser, ParserError, Recoverable, Span};
 use std::{
     fmt::Debug,
     ops::{Bound, RangeBounds},
@@ -32,6 +32,32 @@ where
             col = ctx.col(),
         );
         res
+    })
+}
+
+pub fn case_insensitive<'a, C, E>(parser: Literal, _meta: PatternMeta) -> impl Parser<'a, C, (), E>
+where
+    E: From<ParserError> + 'a,
+    C: 'a,
+{
+    crate::parser(move |ctx| {
+        let a = parser.value.chars().flat_map(|c| c.to_lowercase());
+        let b = ctx.slice().chars().flat_map(|c| c.to_lowercase());
+
+        let matched: usize = a
+            .zip(b)
+            .filter_map(|(a, b)| (a == b).then_some(a.len_utf8()))
+            .sum();
+
+        ctx.advance(matched);
+        if matched == parser.value.len() {
+            return Some(());
+        }
+
+        let err = ParserError::ExpectedLiteral(parser.value, parser.parser_name).into();
+        ctx.err(err);
+        ctx.reset(ctx.cursor() - matched);
+        None
     })
 }
 

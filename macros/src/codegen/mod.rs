@@ -64,13 +64,13 @@ fn generate_fragment_parser(
     let stream = match fragment {
         PatternFragment::Literal(lit) => {
             quote! {
-                ::untwine::parsers::literal::<#data, #err>(#lit, #parser_name)
+                ::untwine::parsers::literal(#lit, #parser_name)
             }
         }
         PatternFragment::LiteralChar(ch) => {
             let c = ch.value().to_string();
             quote! {
-                ::untwine::parsers::literal::<#data, #err>(#c, #parser_name)
+                ::untwine::parsers::literal(#c, #parser_name)
             }
         }
         PatternFragment::CharRange(range) => {
